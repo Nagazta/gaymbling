@@ -1,5 +1,5 @@
-import {ROULETTE_ORDER,wheelMarkup,reveal,animateCards,soundOn,toggleSound,unlockSound,soundEffect} from './motion.js';
-import {games,START,MAX_BALANCE,initialState,loadState,ledger,settle,validAmount,resolve,deck,cardTotal,finishBlackjack,rankName,randomInt} from './games.js';
+import {ROULETTE_ORDER,wheelMarkup,reveal,animateCards,soundOn,toggleSound,unlockSound,soundEffect} from './motion.js?v=2.1';
+import {games,START,MAX_BALANCE,initialState,loadState,ledger,settle,validAmount,resolve,deck,cardTotal,finishBlackjack,rankName,randomInt} from './games.js?v=2.1';
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state=loadState(localStorage),category='all',game=null,choice=null,base=7,picks=[],bj=null,toastTimer,busy=false;
 const modal=$('modal'),content=$('modal-content');
