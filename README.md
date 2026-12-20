@@ -1,6 +1,6 @@
 # Gaymbling
 
-A fictional-credit casino arcade inspired by imaginary shopping sites. The interface is designed as a refined dark emerald and brass casino lounge, with original artwork.
+A fictional-credit casino arcade inspired by imaginary shopping sites. The interface is designed as a refined charcoal-black and brass casino lounge, with original artwork.
 
 **Entertainment simulation only (18+).** No real-money purchases, payments, redemption, prizes, trading, bank details, or transfer between players. Cash-in gives free fictional credits, and cash-out removes them for a local demo receipt. It is not a treatment for gambling-related harms.
 
@@ -17,6 +17,7 @@ Open http://localhost:5173. Alternatively use any static host.
 - Search and category filtering, responsive game lobby, keyboard-friendly dialogs, reduced-motion support.
 - Session pause, configurable round limit (10/20/30), and reset.
 - Original generated hero and game card artwork.
+- Distinct game animations, accurate numbered wheel landing, and opt-in synthesized sound effects. Reduced-motion preferences are honored.
 - Rules and returns shown before play. Game results use local randomness; not regulated or audited gambling software.
 
 ## Testing

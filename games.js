@@ -29,7 +29,7 @@ export function resolve(id,choice,extra={},rng=Math.random){
  case 'coin':{const face=n(2)===0?'Heads':'Tails';return{factor:face===choice?2:0,label:face,values:[face]}}
  case 'higher':{const next=n(13)+1,base=extra.base,hit=next===base?null:next>base?'Higher':'Lower';return{factor:hit===null?1:hit===choice?1.8:0,label:rankName(base)+' → '+rankName(next),values:[base,next]}}
  case 'keno':{const numbers=shuffle(Array.from({length:10},(_,i)=>i+1),rng).slice(0,3).sort((a,b)=>a-b),matches=numbers.filter(x=>extra.picks.includes(x)).length;return{factor:[0,1,3,12][matches],label:matches+' matched · Draw: '+numbers.join(', '),values:numbers}}
- case 'wheel':{const factor=[0,0,0,0,1,1,2,4][n(8)];return{factor,label:factor+'× segment',values:[factor]}}
+ case 'wheel':{const segment=n(8),factor=[0,0,0,0,1,1,2,4][segment];return{factor,label:factor+'× segment',values:[factor,segment]}}
  case 'scratch':{const symbols=['★','◆','♣','♥'],a=Array.from({length:3},()=>symbols[n(4)]);return{factor:same(a)===1?8:0,label:a.join(' · '),values:a}}
  default:throw Error('Unknown game')
  }
