@@ -25,7 +25,12 @@ npm test
 ```
 
 ## Hosting
-Static website, suitable for GitHub Pages or another static host. This repository is private at creation; GitHub Pages availability depends on the account plan and repository settings. No live deployment configured.
+Live site: [Gaymbling](https://nagazta.github.io/gaymbling/). The public repository is published through GitHub Pages from the root of the main branch, over HTTPS.
+
+## Live QA (2026-12-20)
+- All ten games passed a live browser smoke test: zero-stake rejection, round settlement, result display, updated fictional-credit balance, and sequential session counter.
+- Cash-in/cash-out, invalid amount rejection, local activity, balance persistence after reload, lobby search and category filtering, Keno pick validation, and session pause/limit blocking passed.
+- Desktop lobby visually inspected. A separate mobile viewport and exhaustive outcome coverage are not yet verified.
 
 ## Architecture
 - index.html: lobby and dialog layout
