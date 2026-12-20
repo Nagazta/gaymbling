@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101714">
+<meta name="description" content="Gaymbling is a fictional-credit casino arcade. Play for entertainment only, never real money.">
+<title>Gaymbling — The Play Lounge</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to games</a>
+<header class="topbar">
+ <a class="brand" href="#lobby" aria-label="Gaymbling lobby"><span class="mark">G<span>♠</span></span><span>gaymbling<span class="brand-period">.</span></span></a>
+ <div class="top-right"><div class="balance"><span class="coin">G</span><div><small>PLAY BALANCE</small><strong id="balance">5,000</strong></div></div><button class="gold" id="wallet">Wallet <span aria-hidden="true">↗</span></button></div>
+</header>
+<div class="shell">
+<aside class="sidebar" aria-label="Main navigation">
+ <span class="nav-label">EXPLORE</span>
+ <button class="nav-item active" data-nav="all"><i>◈</i> Lobby</button>
+ <button class="nav-item" data-nav="Table"><i>♠</i> Table games</button>
+ <button class="nav-item" data-nav="Arcade"><i>✦</i> Arcade</button>
+ <button class="nav-item" data-nav="Quick"><i>◉</i> Quick games</button>
+ <div class="nav-separator"></div><span class="nav-label">YOUR SPACE</span>
+ <button class="nav-item" id="history"><i>◷</i> Activity</button><button class="nav-item" id="settings"><i>⚙</i> Session settings</button>
+ <div class="sidebar-note"><span class="status-dot"></span> Demo mode<p>Every credit is fictional.<br>No real-money transactions.</p></div>
+</aside>
+<main id="main">
+ <div class="breadcrumb">Casino <span>/</span> <strong id="crumb">Lobby</strong></div>
+ <section class="hero" id="lobby">
+ <div class="hero-copy"><span class="hero-kicker"><span></span> THE PLAY LOUNGE</span><h1>The house is<br><em>just for fun.</em></h1><p>Classic casino games. Fictional credits.<br>All the atmosphere, none of the real-money stakes.</p><button class="gold hero-cta" id="browse">Browse games <span>↓</span></button></div>
+ <div class="hero-caption">ENTERTAINMENT ONLY · 18+</div>
+ </section>
+ <div class="notice"><span class="notice-icon">ⓘ</span><span><strong>You're playing with demo credits.</strong> Credits can't be bought, redeemed, transferred or exchanged for anything of value.</span><button id="learn">Learn more</button></div>
+ <section class="catalog" id="games" aria-label="Games">
+  <div class="section-heading"><div><p class="eyebrow">THE FLOOR</p><h2>Find your game.</h2></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="Search games" aria-label="Search games"></label></div>
+  <div class="filters" role="group" aria-label="Game categories"><button class="filter active" data-category="all">All games <span>10</span></button><button class="filter" data-category="Table">Table games</button><button class="filter" data-category="Arcade">Arcade</button><button class="filter" data-category="Quick">Quick games</button><span id="count"></span></div>
+  <div class="game-grid" id="grid"></div><p id="empty" hidden>No games match your search. Try another name.</p>
+ </section>
+ <footer><span>© Gaymbling · Fictional casino arcade</span><span>No real money or prizes. Play at your own pace.</span></footer>
+</main>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-header"><div><small id="modal-kicker">THE PLAY LOUNGE</small><h2 id="modal-title"></h2></div><button class="icon-button" id="close" aria-label="Close dialog">×</button></div><div id="modal-content"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Gaymbling requires JavaScript to play. All credits are fictional.</noscript>
+</body>
+</html>

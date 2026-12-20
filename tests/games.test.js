@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {games,resolve,initialState,ledger,settle,validAmount,deck,cardTotal,finishBlackjack,loadState} from '../games.js';
+test('ten unique games',()=>assert.equal(new Set(games.map(g=>g.id)).size,10));
+test('all automatic games produce finite nonnegative outcomes',()=>{for(const g of games.filter(g=>g.id!=='blackjack'))for(let i=0;i<100;i++){const r=resolve(g.id,g.choices[0],{picks:[1,2,3],base:7});assert.ok(Number.isFinite(r.factor)&&r.factor>=0);assert.ok(r.label)}});
+test('known deterministic results',()=>{assert.equal(resolve('roulette','Zero',{},()=>0).factor,36);assert.equal(resolve('slots',null,{},()=>0).factor,12);assert.equal(resolve('coin','Heads',{},()=>0).factor,2);assert.equal(resolve('dice','Under 7',{},()=>0).factor,2);assert.equal(resolve('higher','Lower',{base:7},()=>0).factor,1.8)});
+test('blackjack totals and deck',()=>{assert.equal(deck().length,52);assert.equal(cardTotal([{rank:1},{rank:13}]),21);assert.equal(cardTotal([{rank:1},{rank:1},{rank:9}]),21);assert.equal(finishBlackjack([{rank:12},{rank:9}],[{rank:10},{rank:7}],[]).factor,2)});
+test('wallet and settlement validate amount and record net',()=>{const s=initialState();ledger(s,'cash in',500);assert.equal(s.balance,5500);assert.equal(settle(s,'coin',100,2),200);assert.equal(s.balance,5600);assert.equal(s.rounds,1);assert.equal(s.history[0].delta,100);assert.throws(()=>ledger(s,'too much',-9000));assert.equal(validAmount(1.5,s.balance),false)});
+test('pause and round cap block play',()=>{const s=initialState();s.paused=true;assert.throws(()=>settle(s,'coin',1,2));s.paused=false;s.rounds=s.limit;assert.throws(()=>settle(s,'coin',1,2))});
+test('invalid local storage resets safely',()=>assert.deepEqual(loadState({getItem:()=>'{'}),initialState()));
